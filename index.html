@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku Knights: Sudoku with a knight at your side</title>
+<meta name="description" content="A calm Sudoku for iPhone and Android. A knight sits by the board, cheers when you're clever and winces when you slip. Try a puzzle right here.">
+<link rel="canonical" href="https://sudokuknights.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudoku Knights">
+<meta property="og:url" content="https://sudokuknights.com/">
+<meta property="og:title" content="Sudoku Knights: Sudoku with a knight at your side">
+<meta property="og:description" content="A calm Sudoku for iPhone and Android. A knight sits by the board, cheers when you're clever and winces when you slip. Try a puzzle right here.">
+<meta property="og:image" content="https://sudokuknights.com/art/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+<div class="sheet">
+<header class="wrap hero">
+<span class="lit" style="grid-area:1/2;background:var(--pink)" aria-hidden="true">2</span>
+<span class="lit" style="grid-area:1/5;background:var(--sun)" aria-hidden="true">6</span>
+<span class="lit" style="grid-area:3/8;background:var(--mint)" aria-hidden="true">9</span>
+<span class="lit" style="grid-area:7/8;background:var(--sky)" aria-hidden="true">4</span>
+<nav class="nav" aria-label="Pages"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1 class="title"><span>Sudoku</span><span>Knights</span></h1>
+<p class="say">Sudoku with a knight at your side. It cheers when you’re clever and winces when you slip.<b>Coming soon to iPhone and Android. Until then, play one here.</b></p>
+<div class="cast" role="group" aria-label="Choose your knight">
+<button type="button" data-name="Jester" aria-label="Play with the Jester"><span class="k" data-knight="Jester"><img src="art/jester.svg" alt=""></span></button>
+<button type="button" data-name="Warrior" aria-label="Play with the Warrior"><span class="k" data-knight="Warrior"><img src="art/warrior.svg" alt=""></span></button>
+<button type="button" data-name="Wizard" aria-label="Play with the Wizard"><span class="k" data-knight="Wizard"><img src="art/wizard.svg" alt=""></span></button>
+<button type="button" data-name="Bishop" aria-label="Play with the Bishop"><span class="k" data-knight="Bishop"><img src="art/bishop.svg" alt=""></span></button>
+<button type="button" data-name="Bowman" aria-label="Play with the Bowman"><span class="k" data-knight="Bowman"><img src="art/bowman.svg" alt=""></span></button>
+<button type="button" data-name="King" aria-label="Play with the King"><span class="k" data-knight="King"><img src="art/king.svg" alt=""></span></button>
+</div>
+<section class="play" aria-label="Play a puzzle">
+<div class="mate"><span class="k" data-knight="King"><img src="art/king.svg" alt=""></span><span class="bubble" aria-hidden="true"></span><span class="spoken" role="status"></span>
+<div class="lives" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg></div></div>
+<div class="board" role="group" aria-label="Sudoku board"></div>
+<div class="pad" role="group" aria-label="Digits"></div>
+<div class="over" hidden><h2></h2><p></p><button type="button"></button></div>
+</section>
+</header>
+<main class="wrap tiles">
+<section class="tile daily"><div><h2>Daily challenge</h2><p>One puzzle a day, the same for everyone.</p></div><svg viewBox="-1 -1 92 92" aria-hidden="true"><rect width="90" height="90" fill="#fff"/><path d="M10 0V90M0 10H90M20 0V90M0 20H90M40 0V90M0 40H90M50 0V90M0 50H90M70 0V90M0 70H90M80 0V90M0 80H90" stroke="#c7c5d0" stroke-width=".5"/><path d="M30 0V90M0 30H90M60 0V90M0 60H90" stroke="#1b1b21" stroke-width="1.3"/><rect width="90" height="90" fill="none" stroke="#1b1b21" stroke-width="1.8"/><g fill="#1b1b21" font-size="6.6" font-weight="700" text-anchor="middle"><text x="15" y="7.4">2</text><text x="25" y="7.4">3</text><text x="45" y="7.4">5</text><text x="55" y="7.4">6</text><text x="75" y="7.4">8</text><text x="5" y="17.4">4</text><text x="25" y="17.4">6</text><text x="85" y="17.4">3</text><text x="25" y="27.4">9</text><text x="35" y="27.4">1</text><text x="35" y="37.4">5</text><text x="55" y="37.4">7</text><text x="5" y="47.4">5</text><text x="35" y="47.4">8</text><text x="45" y="47.4">9</text><text x="65" y="47.4">2</text><text x="45" y="57.4">3</text><text x="75" y="57.4">6</text><text x="45" y="67.4">7</text><text x="65" y="67.4">9</text><text x="45" y="77.4">1</text><text x="65" y="77.4">3</text><text x="85" y="77.4">5</text><text x="5" y="87.4">9</text><text x="15" y="87.4">1</text><text x="25" y="87.4">2</text><text x="35" y="87.4">3</text><text x="75" y="87.4">7</text></g></svg></section>
+<section class="tile keep"><div><h2>Leave any time</h2><p>Every move is saved, so you can stop and carry on later, even without internet.</p></div><span class="k" data-knight="Warrior"><img src="art/warrior.svg" alt=""></span></section>
+<section class="tile level easy"><h2>Easy</h2><img src="art/trophy-easy.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level medium"><h2>Medium</h2><img src="art/trophy-medium.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level hard"><h2>Hard</h2><img src="art/trophy-hard.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level expert"><h2>Expert</h2><img src="art/trophy-expert.webp" alt="" width="480" height="480" loading="lazy"></section>
+</main>
+<footer class="wrap foot"><p>© 2026 Bookmarko Inc.</p><nav aria-label="More"><a href="mailto:bookmarkohome@gmail.com">Contact</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
