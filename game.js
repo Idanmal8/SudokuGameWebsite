@@ -210,8 +210,12 @@ boardEl.onkeydown = (e) => {
     picked = to;
     draw();
     boardEl.children[to].focus();
-  } else if (/^[1-9]$/.test(e.key)) place(Number(e.key));
+  }
 };
+// A square is picked from the start, so digits work wherever the focus is.
+addEventListener('keydown', (e) => {
+  if (/^[1-9]$/.test(e.key) && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) place(Number(e.key));
+});
 
 // ------------------------------------------------------------------ choosing a knight
 for (const button of document.querySelectorAll('.cast button')) {
