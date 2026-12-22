@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="home-page">
 <div class="sheet">
@@ -29,7 +29,13 @@
 <span class="lit" style="grid-area:7/8;background:var(--sky)" aria-hidden="true">4</span>
 <nav class="nav" aria-label="Pages"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 <h1 class="title"><span>Sudoku</span><span>Knights</span></h1>
-<p class="say">Sudoku with a knight at your side. It cheers when you’re clever and winces when you slip.<b>Coming soon to iPhone and Android. Until then, play one here.</b></p>
+<p class="say">Sudoku with a knight at your side. It cheers when you’re clever and winces when you slip.<b>Play free here. Soon on iPhone and Android. <button type="button" class="wish" hidden>Join the wishlist</button></b></p>
+<div class="levels" role="group" aria-label="Choose a level">
+<button type="button" class="easy" data-level="easy" aria-pressed="false">Easy</button>
+<button type="button" class="medium" data-level="medium" aria-pressed="false">Medium</button>
+<button type="button" class="hard" data-level="hard" aria-pressed="false">Hard</button>
+<button type="button" class="expert" data-level="expert" aria-pressed="false">Expert</button>
+</div>
 <div class="cast" role="group" aria-label="Choose your knight">
 <button type="button" data-name="Jester" aria-label="Play with the Jester"><span class="k" data-knight="Jester"><img src="art/jester.svg" alt=""></span></button>
 <button type="button" data-name="Warrior" aria-label="Play with the Warrior"><span class="k" data-knight="Warrior"><img src="art/warrior.svg" alt=""></span></button>
@@ -40,22 +46,38 @@
 </div>
 <section class="play" aria-label="Play a puzzle">
 <div class="mate"><span class="k" data-knight="King"><img src="art/king.svg" alt=""></span><span class="bubble" aria-hidden="true"></span><span class="spoken" role="status"></span>
-<div class="lives" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg></div></div>
+<button type="button" class="notes" aria-pressed="false" aria-label="Notes" title="Notes (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19 4 20ZM14.2 6.3l3.5 3.5"/></svg></button>
+<div class="side"><button type="button" class="fresh">New puzzle</button><div class="lives" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.2 15.4 3.2 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.8 2.2c0 6.2-8.8 11.1-8.8 11.1Z"/></svg></div></div></div>
 <div class="board" role="group" aria-label="Sudoku board"></div>
 <div class="pad" role="group" aria-label="Digits"></div>
-<div class="over" hidden><h2></h2><p></p><button type="button"></button></div>
 </section>
 </header>
 <main class="wrap tiles">
 <section class="tile daily"><div><h2>Daily challenge</h2><p>One puzzle a day, the same for everyone.</p></div><svg viewBox="-1 -1 92 92" aria-hidden="true"><rect width="90" height="90" fill="#fff"/><path d="M10 0V90M0 10H90M20 0V90M0 20H90M40 0V90M0 40H90M50 0V90M0 50H90M70 0V90M0 70H90M80 0V90M0 80H90" stroke="#c7c5d0" stroke-width=".5"/><path d="M30 0V90M0 30H90M60 0V90M0 60H90" stroke="#1b1b21" stroke-width="1.3"/><rect width="90" height="90" fill="none" stroke="#1b1b21" stroke-width="1.8"/><g fill="#1b1b21" font-size="6.6" font-weight="700" text-anchor="middle"><text x="15" y="7.4">2</text><text x="25" y="7.4">3</text><text x="45" y="7.4">5</text><text x="55" y="7.4">6</text><text x="75" y="7.4">8</text><text x="5" y="17.4">4</text><text x="25" y="17.4">6</text><text x="85" y="17.4">3</text><text x="25" y="27.4">9</text><text x="35" y="27.4">1</text><text x="35" y="37.4">5</text><text x="55" y="37.4">7</text><text x="5" y="47.4">5</text><text x="35" y="47.4">8</text><text x="45" y="47.4">9</text><text x="65" y="47.4">2</text><text x="45" y="57.4">3</text><text x="75" y="57.4">6</text><text x="45" y="67.4">7</text><text x="65" y="67.4">9</text><text x="45" y="77.4">1</text><text x="65" y="77.4">3</text><text x="85" y="77.4">5</text><text x="5" y="87.4">9</text><text x="15" y="87.4">1</text><text x="25" y="87.4">2</text><text x="35" y="87.4">3</text><text x="75" y="87.4">7</text></g></svg></section>
 <section class="tile keep"><div><h2>Leave any time</h2><p>Every move is saved, so you can stop and carry on later, even without internet.</p></div><span class="k" data-knight="Warrior"><img src="art/warrior.svg" alt=""></span></section>
-<section class="tile level easy"><h2>Easy</h2><img src="art/trophy-easy.webp" alt="" width="480" height="480" loading="lazy"></section>
-<section class="tile level medium"><h2>Medium</h2><img src="art/trophy-medium.webp" alt="" width="480" height="480" loading="lazy"></section>
-<section class="tile level hard"><h2>Hard</h2><img src="art/trophy-hard.webp" alt="" width="480" height="480" loading="lazy"></section>
-<section class="tile level expert"><h2>Expert</h2><img src="art/trophy-expert.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level easy"><h2><button type="button" data-level="easy">Easy</button></h2><span class="go" aria-hidden="true">Play</span><img src="art/trophy-easy.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level medium"><h2><button type="button" data-level="medium">Medium</button></h2><span class="go" aria-hidden="true">Play</span><img src="art/trophy-medium.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level hard"><h2><button type="button" data-level="hard">Hard</button></h2><span class="go" aria-hidden="true">Play</span><img src="art/trophy-hard.webp" alt="" width="480" height="480" loading="lazy"></section>
+<section class="tile level expert"><h2><button type="button" data-level="expert">Expert</button></h2><span class="go" aria-hidden="true">Play</span><img src="art/trophy-expert.webp" alt="" width="480" height="480" loading="lazy"></section>
 </main>
 <footer class="wrap foot"><p>© 2026 Bookmarko Inc.</p><nav aria-label="More"><!--email_off--><a href="mailto:bookmarkohome@gmail.com">Contact</a><!--/email_off--><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></footer>
 </div>
-<script src="game.js?v=2"></script>
+<dialog class="recruit" aria-labelledby="says">
+<span class="k" data-knight="King"><img src="art/king.svg" alt=""></span>
+<h2 id="says"></h2>
+<p class="offer"></p>
+<p class="about"></p>
+<form>
+<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@email.com" aria-label="Your email">
+<input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit"></button>
+<p class="oops" role="alert"></p>
+<p class="fine">Only for that one email. <a href="privacy.html#wishlist">Privacy</a></p>
+</form>
+<button type="button" class="on"></button>
+<button type="button" class="enlist">Or join the wishlist</button>
+</dialog>
+<script src="puzzles.js?v=1"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>
