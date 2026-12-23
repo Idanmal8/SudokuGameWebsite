@@ -8,7 +8,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const machines = new Map();
 
 // Where the wishlist lives. Empty = no form, the pop-up only offers another puzzle.
-const api = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3001' : 'https://sudoku-backend-sandbox-shiztbun3q-ey.a.run.app';
+const api = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3001' : 'https://sudoku-backend-production-967783477811.europe-west3.run.app';
 
 // Kept in this browser only. A visitor who blocks storage just starts afresh.
 const keep = {
