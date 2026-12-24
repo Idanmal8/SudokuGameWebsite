@@ -13,7 +13,8 @@ Run it locally with `python3 -m http.server`.
 - `api` at the top of `game.js`: where wishlist emails go. Empty means no form. Collecting emails and `privacy.html` change
   together.
 - `player/`: Rive's web player and `knights.riv`, copied from the app (`assets/rive/`). Copy it again when it changes there.
-- `art/`: still knights, shown until the moving ones load, the four trophies, and the picture for shared links.
+- `art/`: still knights, shown until the moving ones load, the four trophies, and the picture for shared links
+  (`share-card.png`; chat apps remember it by address, so a new picture needs a new name. `share.png` is the old one).
 - `privacy.html`: must match what the game really does. A version with accounts, ads or purchases changes this page first.
 
 Pages change within minutes, but Cloudflare and browsers keep `game.js`, `puzzles.js`, `style.css` and pictures for up to
