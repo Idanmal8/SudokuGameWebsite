@@ -329,6 +329,22 @@ popup.onclose = () => {
   toBoard();
 };
 
+// A sleeping server needs about six seconds, and a phone can lose its signal
+// for a moment: knock three times before bothering anyone. Joining twice is safe.
+async function knock(body, onWait) {
+  for (const pause of [0, 1500, 4000]) {
+    if (pause) { onWait(); await new Promise((r) => setTimeout(r, pause)); }
+    try {
+      const answer = await fetch(`${api}/wishlist`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
+        signal: AbortSignal.timeout?.(20000),
+      });
+      if (answer.status < 500) return answer;
+    } catch { /* knock again */ }
+  }
+  throw 'nobody home';
+}
+
 form.onsubmit = async (e) => {
   e.preventDefault();
   const button = $('button', form), label = button.textContent;
@@ -336,10 +352,10 @@ form.onsubmit = async (e) => {
   button.textContent = 'One moment…';
   oops.textContent = '';
   try {
-    const answer = await fetch(`${api}/wishlist`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value.trim(), website: form.website.value }),
-    });
+    const answer = await knock(
+      JSON.stringify({ email: email.value.trim(), website: form.website.value }),
+      () => { button.textContent = 'Still knocking…'; },
+    );
     if (!answer.ok) throw answer.status;
     keep.set('joined', true);
     document.body.classList.add('joined');
@@ -353,7 +369,7 @@ form.onsubmit = async (e) => {
   } catch (why) {
     oops.textContent = why === 400 ? 'That email doesn’t look right. Is there a typo?'
       : why === 429 ? 'That’s a lot of tries. Wait a minute, then try again.'
-      : 'We couldn’t reach the castle. Check your connection and try again.';
+      : 'We couldn’t reach the castle, so you’re not on the list yet. Try again, or write to bookmarkohome@gmail.com and we’ll add you.';
     button.textContent = label;
     button.disabled = false;
     mood($('.k', popup), 'oops');
