@@ -303,7 +303,6 @@ function recruit(won) {
   show($('.about', popup), won !== false);
   show(form, asks && won !== false);
   $('button', form).textContent = join;
-  $('button', form).disabled = false;
   oops.textContent = '';
   show($('.enlist', popup), asks && won === false);
   $('.on', popup).textContent = won === false ? 'Get up and try again' : won ? 'Play another' : 'Back to the puzzle';
@@ -311,7 +310,6 @@ function recruit(won) {
   popup.classList.toggle('lost', won === false);
   popup.showModal();
   dress($('.k', popup), who, won === false ? 'out' : 'celebrate');
-  if (asks) fetch(`${api}/health`).catch(() => {}); // the server may be asleep
   if (won !== false && asks && matchMedia('(hover: hover)').matches) email.focus();
   else $('.on', popup).focus();
 }
@@ -329,52 +327,76 @@ popup.onclose = () => {
   toBoard();
 };
 
-// A sleeping server needs about six seconds, and a phone can lose its signal
-// for a moment: knock three times before bothering anyone. Joining twice is safe.
-async function knock(body, onWait) {
-  for (const pause of [0, 1500, 4000]) {
-    if (pause) { onWait(); await new Promise((r) => setTimeout(r, pause)); }
-    try {
-      const answer = await fetch(`${api}/wishlist`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
-        signal: AbortSignal.timeout?.(20000),
-      });
-      if (answer.status < 500) return answer;
-    } catch { /* knock again */ }
+// Joining shows at once and is sent behind the scenes: a sleeping server needs
+// about six seconds. The address waits in this browser until the server has it,
+// so a closed tab or a lost signal only delays it. Sending twice is safe.
+let waiting = keep.get('waiting'), sending = false, pause = 2000;
+
+async function deliver() {
+  if (!waiting || sending) return;
+  sending = true;
+  let status = 0;
+  try {
+    const answer = await fetch(`${api}/wishlist`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(waiting), keepalive: true, signal: AbortSignal.timeout?.(20000),
+    });
+    status = answer.status;
+  } catch { /* it stays waiting */ }
+  sending = false;
+  if (status === 200 || status === 400) {
+    waiting = null;
+    keep.set('waiting', null);
+    if (status === 400) refused();
+    return;
   }
-  throw 'nobody home';
+  setTimeout(deliver, pause);
+  pause = Math.min(pause * 2, 300000);
 }
 
-form.onsubmit = async (e) => {
+const typo = 'That email doesn’t look right. Is there a typo?';
+
+// The check below lets through what the server doesn't, which is rare.
+function refused() {
+  keep.set('joined', null);
+  document.body.classList.remove('joined');
+  if (!popup.open) return;
+  const again = after;
+  popup.close('stay');
+  recruit();
+  after = again;
+  oops.textContent = typo;
+  mood($('.k', popup), 'oops');
+}
+
+form.onsubmit = (e) => {
   e.preventDefault();
-  const button = $('button', form), label = button.textContent;
-  button.disabled = true;
-  button.textContent = 'One moment…';
-  oops.textContent = '';
-  try {
-    const answer = await knock(
-      JSON.stringify({ email: email.value.trim(), website: form.website.value }),
-      () => { button.textContent = 'Still knocking…'; },
-    );
-    if (!answer.ok) throw answer.status;
-    keep.set('joined', true);
-    document.body.classList.add('joined');
-    $('h2', popup).textContent = lines[mate.dataset.knight][4];
-    $('.about', popup).textContent = 'You’re on the list. We’ll write once, when the game is out.';
-    show(form, false);
-    show($('.offer', popup), false);
-    $('.on', popup).classList.add('main');
-    $('.on', popup).focus();
-    mood($('.k', popup), 'amazed');
-  } catch (why) {
-    oops.textContent = why === 400 ? 'That email doesn’t look right. Is there a typo?'
-      : why === 429 ? 'That’s a lot of tries. Wait a minute, then try again.'
-      : 'We couldn’t reach the castle, so you’re not on the list yet. Try again, or write to bookmarkohome@gmail.com and we’ll add you.';
-    button.textContent = label;
-    button.disabled = false;
+  const address = email.value.trim();
+  // Browsers accept name@place; the server wants name@place.com.
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(address)) {
+    oops.textContent = typo;
     mood($('.k', popup), 'oops');
+    email.focus();
+    return;
   }
+  waiting = { email: address, website: form.website.value };
+  keep.set('waiting', waiting);
+  keep.set('joined', true);
+  deliver();
+  document.body.classList.add('joined');
+  $('h2', popup).textContent = lines[mate.dataset.knight][4];
+  $('.about', popup).textContent = 'You’re on the list. We’ll write once, when the game is out.';
+  show(form, false);
+  show($('.offer', popup), false);
+  $('.on', popup).classList.add('main');
+  $('.on', popup).focus();
+  mood($('.k', popup), 'amazed');
 };
+
+// Whoever starts typing is about to join: wake the server meanwhile.
+email.addEventListener('input', () => { fetch(`${api}/health`).catch(() => {}); }, { once: true });
+addEventListener('online', deliver);
+deliver();
 $('.wish').onclick = () => recruit();
 show($('.wish'), Boolean(api));
 if (keep.get('joined')) document.body.classList.add('joined');
