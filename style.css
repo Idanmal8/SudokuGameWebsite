@@ -284,3 +284,52 @@ main.in > * + * { margin-top: 16px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------------------------------------------------------------- how to play, printable */
+.fig { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+main.in figure { max-width: 380px; margin-top: 24px; margin-bottom: 8px; }
+.foot .more { flex-basis: 100%; flex-wrap: wrap; gap: 0 24px; }
+.read .more nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 12px; }
+.go-play { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 28px !important; font-weight: 700; }
+.go-play a:first-child, .press button[type=submit] { padding: 14px 28px; background: #ffc42e; color: #1b1b21; border: 2px solid var(--ink); font-weight: 800; text-decoration: none; }
+.press { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: end; }
+.press fieldset { border: 0; padding: 0; display: flex; min-width: 0; }
+.press legend { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.press fieldset label { position: relative; }
+.press fieldset input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.press fieldset span { display: block; padding: 10px 16px; font-weight: 700; background: var(--related); }
+.press .easy, .press .medium, .press .hard, .press .expert { background: none; }
+.press .easy span { background: var(--mint); } .press .medium span { background: var(--sky); } .press .hard span { background: var(--violet); } .press .expert span { background: var(--sun); }
+.press input:checked + span { background: var(--ink); color: var(--surface); }
+.press input:focus-visible + span { outline: 3px solid var(--knight); outline-offset: 2px; }
+.tick { display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 44px; }
+.tick input { width: 20px; height: 20px; accent-color: var(--knight); }
+.do { display: flex; align-items: center; gap: 24px; flex-basis: 100%; }
+.do .other { font-weight: 700; color: var(--knight); text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
+.paper { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px !important; }
+.page { background: #fff; color: #1b1b21; border: 1px solid var(--line); aspect-ratio: 210 / 285; padding: 6%; display: flex; flex-direction: column; min-width: 0; }
+.page header { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.3; padding-bottom: 8px; }
+.page > div { flex: 1; min-height: 0; display: grid; gap: 12px; place-items: center; }
+.page.n2 > div { grid-template-rows: 1fr 1fr; } .page.n4 > div { grid-template: 1fr 1fr / 1fr 1fr; }
+.page figure { margin: 0 !important; width: 100%; max-width: none !important; } .page.n2 figure { width: 60%; }
+.page figcaption { margin: 0; color: #5d5c66; font-size: 11px; font-weight: 700; }
+.page svg { display: block; width: 100%; }
+.page text { font-size: 12px; font-weight: 700; text-anchor: middle; fill: #1b1b21; } .page .found { font-weight: 400; fill: #5d5c66; }
+@media (max-width: 640px) {
+  .paper { grid-template-columns: 1fr; }
+  .press fieldset { flex-wrap: wrap; }
+}
+.prose > p { margin-top: 12px; }
+@media print {
+  @page { margin: 12mm; }
+  .print-page { background: #fff; }
+  .print-page > header, .print-page > footer, .press, .prose { display: none !important; }
+  .print-page main { max-width: none; padding: 0; }
+  .paper { display: block; margin: 0 !important; }
+  .page { border: 0; padding: 0; aspect-ratio: auto; height: 250mm; break-after: page; break-inside: avoid; }
+  .page:last-child { break-after: auto; }
+  .page header { font-size: 12pt; padding-bottom: 5mm; }
+  .page figcaption { font-size: 10pt; }
+  .page.n2 figure { width: 108mm; }
+}
